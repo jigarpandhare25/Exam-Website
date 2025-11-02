@@ -1,0 +1,14 @@
+[
+  {"id":"q1","text":"What is 2 + 2?","options":["3","4","5","6"],"correct":1,"module":"Math","chapter":"Arithmetic","difficulty":"easy"},
+  {"id":"q2","text":"Which planet is known as the Red Planet?","options":["Earth","Mars","Venus","Jupiter"],"correct":1,"module":"Science","chapter":"Planets","difficulty":"easy"},
+  {"id":"q3","text":"What does HTTP stand for?","options":["HyperText Transfer Protocol","Hyperlink Transfer Protocol","HyperText Transmission Protocol","Hyperlink Transmission Protocol"],"correct":0,"module":"IT","chapter":"Networking","difficulty":"medium"},
+  {"id":"q4","text":"Select the correct HTML tag for the largest heading.","options":["<h1>","<head>","<heading>","<h6>"],"correct":0,"module":"Web","chapter":"HTML","difficulty":"easy"},
+  {"id":"q5","text":"What is the time complexity of binary search?","options":["O(n)","O(log n)","O(n log n)","O(1)"],"correct":1,"module":"Algorithms","chapter":"Search","difficulty":"medium"},
+  {"id":"q6","text":"In CSS, which property controls spacing inside an element?","options":["margin","padding","border","gap"],"correct":1,"module":"Web","chapter":"CSS","difficulty":"easy"},
+  {"id":"q7","text":"Which language is primarily used for statistical computing?","options":["Java","Python","R","C#"],"correct":2,"module":"Data","chapter":"Tools","difficulty":"medium"},
+  {"id":"q8","text":"Which HTML attribute is used to define inline styles?","options":["class","styles","style","css"],"correct":2,"module":"Web","chapter":"HTML","difficulty":"easy"},
+  {"id":"q9","text":"Which of these is a NoSQL database?","options":["MySQL","PostgreSQL","MongoDB","SQLite"],"correct":2,"module":"Databases","chapter":"Types","difficulty":"medium"},
+  {"id":"q10","text":"Which sorting algorithm is stable?","options":["QuickSort","HeapSort","MergeSort","SelectionSort"],"correct":2,"module":"Algorithms","chapter":"Sorting","difficulty":"hard"},
+  {"id":"q11","text":"Solve the quadratic equation: $$x^2 - 5x + 6 = 0$$. Choose the correct root.","options":["1 and 6","2 and 3","-2 and -3","None of these"],"correct":1,"module":"Math","chapter":"Algebra","difficulty":"medium"},
+  {"id":"q12","text":"Identify the diagram","image":"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Cartesian_coordinates.svg/800px-Cartesian_coordinates.svg.png","imageAlt":"Cartesian plane","options":["Polar coordinates","Cartesian coordinates","Spherical coordinates","Cylindrical coordinates"],"correct":1,"module":"Math","chapter":"Geometry","difficulty":"easy"}
+]

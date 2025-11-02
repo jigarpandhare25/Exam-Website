@@ -1,0 +1,119 @@
+/* School-themed responsive styles for the ExamPro demo */
+:root{
+  /* light theme */
+  --bg:#f4fbff;
+  --card:#ffffff;
+  --accent:#1558d6; /* deep blue */
+  --accent-2:#27a48b; /* teal */
+  --muted:#566074;
+  --danger:#e05252;
+  --radius:12px;
+  --text:#0f1724;
+  --elevation: 0 8px 30px rgba(18,38,83,0.06);
+}
+
+/* dark theme tokens */
+:root.dark{
+  --bg:#071029;
+  --card:#07243b;
+  --accent:#60a5ff;
+  --accent-2:#34d399;
+  --muted:#bcd3e6;
+  --danger:#ff7b7b;
+  --radius:12px;
+  --text:#e6f0fb;
+  --elevation: 0 8px 30px rgba(0,0,0,0.6);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg);margin:0;color:#0f1724;line-height:1.45}
+
+/* Header */
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;background:linear-gradient(90deg,var(--accent),#3a7bff);color:white}
+.site-header .brand{display:flex;gap:12px;align-items:center}
+#logo{width:56px;height:56px;border-radius:8px;background:rgba(255,255,255,0.12);display:inline-block}
+.site-header h1{margin:0;font-family:Montserrat, Inter, sans-serif;font-weight:700;letter-spacing:0.2px}
+.site-header .tag{margin:0;font-weight:600;opacity:0.95}
+.top-actions{display:flex;gap:10px;align-items:center}
+.top-actions select{padding:8px 10px;border-radius:8px;border:none}
+
+/* Hero */
+.hero{background:linear-gradient(180deg, rgba(255,255,255,0.06), transparent);padding:34px 16px}
+.hero-inner{max-width:1100px;margin:0 auto;padding:28px;background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.2));border-radius:var(--radius);display:flex;flex-direction:column;gap:10px}
+.hero h2{margin:0;font-family:Montserrat, sans-serif;font-size:28px;color:var(--accent-2)}
+.hero p{margin:0;color:var(--muted)}
+.hero-inner{transition:transform 320ms ease, box-shadow 320ms ease}
+
+/* Animations */
+.fade-in{animation:fadeIn 360ms ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .hero-inner, .opt-btn, .progress span{transition:none;animation:none}
+}
+.hero-cta{margin-top:12px;display:flex;gap:12px}
+
+/* Buttons */
+.btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--accent);color:white;box-shadow:0 6px 18px rgba(21,88,214,0.18)}
+.btn.light{background:transparent;border:2px solid rgba(255,255,255,0.08);color:var(--text)}
+.btn.primary.large{padding:14px 20px;font-size:16px}
+.btn.light{background:transparent;border:2px solid rgba(15,23,36,0.06);color:var(--muted)}
+
+/* Main card layout */
+.card{background:var(--card);max-width:1000px;margin:20px auto;padding:20px;border-radius:12px;box-shadow:0 8px 30px rgba(18,38,83,0.06)}
+.card{box-shadow:var(--elevation)}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding-left:0}
+.features li{list-style:none;padding-left:28px;position:relative}
+.features li:before{content:'\2713';position:absolute;left:0;color:var(--accent-2);font-weight:700}
+.hidden{display:none}
+.quick-actions{margin-top:12px}
+
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.admin-grid textarea{width:100%;height:100px}
+.admin-grid input, .admin-grid select, .admin-grid textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #e6eef9;border-radius:8px;background:#fbfeff}
+.form-actions{display:flex;gap:8px;margin-top:8px}
+
+.exam-meta{display:flex;gap:20px;margin-bottom:12px;flex-wrap:wrap}
+.exam-card{padding:18px}
+.exam-header{display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.exam-title{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.chips{display:flex;gap:8px}
+.chip{background:#f1fbfa;color:var(--accent-2);padding:6px 10px;border-radius:20px;font-weight:600;border:1px solid rgba(39,164,139,0.08)}
+.progress-wrap{margin-top:6px}
+.progress{background:linear-gradient(90deg,#eef7ff,#f8fbff);height:12px;border-radius:10px;overflow:hidden;border:1px solid rgba(20,40,80,0.04)}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent-2),var(--accent));transition:width 300ms ease}
+.progress-label{font-size:13px;color:var(--muted);margin-top:6px}
+
+#questionArea{padding:18px;border-radius:12px;min-height:160px;background:linear-gradient(180deg,#ffffff,#fbfdff);border:1px solid rgba(34,60,110,0.03);display:flex;flex-direction:column;gap:12px}
+.qtext{font-weight:600;font-size:18px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt-btn{padding:12px 14px;border-radius:10px;border:1px solid #e6f2ff;background:linear-gradient(180deg,#fff,#fbfeff);cursor:pointer;text-align:left;font-weight:600}
+.opt-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(39,124,255,0.06)}
+.opt-btn[aria-pressed="true"]{background:linear-gradient(90deg,var(--accent-2),var(--accent));color:white;border:none}
+.opt-btn:focus{outline:3px solid rgba(21,88,214,0.12)}
+
+.exam-controls{display:flex;gap:8px;margin-top:12px}
+.back-row{margin-top:12px}
+
+.site-footer{text-align:center;padding:18px;color:var(--muted)}
+
+/* Lists and admin */
+.qitem{padding:10px;border-radius:8px;border:1px solid #f0f5ff;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.qitem button{margin-left:8px}
+
+/* Badges */
+.badges{display:flex;gap:8px;align-items:center}
+.badge{background:linear-gradient(90deg,#fff7e6,#fff3e0);padding:6px 10px;border-radius:999px;border:1px solid rgba(255,197,66,0.2);font-weight:700;color:#b06b00}
+.badge.earned{background:linear-gradient(90deg,#ffefc7,#ffd59e);box-shadow:0 6px 20px rgba(255,190,70,0.12)}
+
+/* Accessibility */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+@media(max-width:900px){
+  .features{grid-template-columns:1fr}
+  .admin-grid{grid-template-columns:1fr}
+  .site-header{padding:16px}
+  .hero-inner{padding:18px}
+}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ExamPro — Smart, Secure Exam Platform</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters:[{left:'$$', right:'$$', display:true},{left:'$', right:'$', display:false}]});"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="" alt="School logo" id="logo" aria-hidden="true">
+      <div>
+        <h1>ExamPro</h1>
+        <p class="tag">Smart • Secure • Mobile-friendly</p>
+      </div>
+    </div>
+    <nav class="top-actions">
+      <label for="role" class="sr-only">Choose role</label>
+      <select id="role" aria-label="Select role">
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+        <option value="admin">Admin</option>
+        <option value="parent">Parent</option>
+      </select>
+      <button id="goDashboard" class="btn primary">Go</button>
+      <button id="themeToggle" class="btn light" title="Toggle theme">🌙</button>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <h2>Your school's exam & practice platform</h2>
+      <p>Secure, simple and built for schools — practice tests, auto-selection, role-based dashboards and instant analytics.</p>
+      <div class="hero-cta">
+        <button id="tryDemo" class="btn primary large">Try Demo Exam</button>
+        <button id="viewFeatures" class="btn light">See Features</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="app">
+    <section id="home" class="card">
+      <h2>Platform features</h2>
+      <ul class="features">
+        <li>Exam simulation & practice environment</li>
+        <li>Automatic question selection & instant analytics</li>
+        <li>Role-based dashboards for Admin, Students, Teachers & Parents</li>
+        <li>Full control over question banks, modules, chapters & tests</li>
+        <li>Enterprise-grade exam security features (randomization, focus detection, copy/print blocking)</li>
+      </ul>
+      <div class="quick-actions">
+        <!-- <button id="tryDemo">Try Demo Exam</button> -->
+        <button id="openAdmin" class="hidden">Open Admin Panel</button>
+      </div>
+    </section>
+
+    <section id="dashboard" class="card hidden">
+      <h2 id="dashTitle">Dashboard</h2>
+      <div id="dashContent"></div>
+      <div class="back-row">
+        <button id="backHome">Back</button>
+      </div>
+    </section>
+
+    <section id="exam" class="card hidden exam-card">
+      <div class="exam-header">
+        <div class="exam-title">
+          <h2 id="examTitle">Practice Exam</h2>
+          <div class="chips">
+            <span class="chip" id="chipDifficulty">Medium</span>
+            <span class="chip" id="chipTimer">Time: <strong id="timeLeft">00:00</strong></span>
+            <span class="chip" id="chipViol">Focus: <strong id="violations">0</strong></span>
+          </div>
+        </div>
+        <div class="progress-wrap" aria-hidden="true">
+          <div class="progress" id="qProgress"><span id="qProgressBar"></span></div>
+          <div class="progress-label">Question <span id="qIndex">1</span> / <span id="totalQs">0</span></div>
+        </div>
+      </div>
+
+      <div id="questionArea" class="exam-body" role="group" aria-labelledby="examTitle"></div>
+
+      <div class="exam-controls">
+        <button id="prevQ" class="btn">Previous</button>
+        <button id="nextQ" class="btn">Next</button>
+        <button id="submitExam" class="btn primary">Submit</button>
+      </div>
+    </section>
+
+    <section id="results" class="card hidden">
+      <h2>Results & Analytics</h2>
+      <div id="scoreSummary"></div>
+      <canvas id="chartBreakdown" width="400" height="200"></canvas>
+      <div class="back-row">
+        <button id="backToDash">Back to Dashboard</button>
+      </div>
+    </section>
+
+    <section id="adminPanel" class="card hidden">
+      <h2>Admin — Question Bank</h2>
+      <div class="admin-grid">
+        <div>
+          <h3>Add / Edit Question</h3>
+          <form id="qForm">
+            <label>Question text<textarea id="qText" required></textarea></label>
+            <label>Option A<input id="o0" required /></label>
+            <label>Option B<input id="o1" required /></label>
+            <label>Option C<input id="o2" /></label>
+            <label>Option D<input id="o3" /></label>
+            <label>Correct option index (0-3)<input id="correct" type="number" min="0" max="3" value="0" required/></label>
+            <label>Module<input id="module" /></label>
+            <label>Chapter<input id="chapter" /></label>
+            <label>Difficulty<select id="difficulty"><option>easy</option><option>medium</option><option>hard</option></select></label>
+            <div class="form-actions">
+              <button type="submit">Save Question</button>
+              <button type="button" id="clearForm">Clear</button>
+            </div>
+          </form>
+        </div>
+        <div>
+          <h3>Existing Questions</h3>
+          <div id="qList"></div>
+        </div>
+      </div>
+      <div class="back-row">
+        <button id="adminBack">Back</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>Built with security-first features for demo purposes.</small>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
